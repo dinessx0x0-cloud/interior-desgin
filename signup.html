@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up | Design Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <div>Design Hub</div>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="room-designs.html">Room Designs</a>
+      <a href="about.html">About</a>
+      <a href="login.html">Login</a>
+      <a href="color-schemes.html">Color Schemes</a>
+    </div>
+  </nav>
+
+  <div class="form-container">
+    <h2>Sign Up</h2>
+    <form id="signupForm">
+      <input type="text" id="signupName" placeholder="Full Name">
+      <div id="signupNameError" class="error"></div>
+      <input type="email" id="signupEmail" placeholder="Email">
+      <div id="signupEmailError" class="error"></div>
+      <input type="password" id="signupPassword" placeholder="Password">
+      <div id="signupPasswordError" class="error"></div>
+      <input type="password" id="signupConfirm" placeholder="Confirm Password">
+      <div id="signupConfirmError" class="error"></div>
+      <button type="submit">Sign Up</button>
+    </form>
+    <p style="text-align:center; margin-top:10px;">
+      Already registered? <a href="login.html">Login here</a>
+    </p>
+  </div>
+
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      const name = document.getElementById("signupName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim();
+      const password = document.getElementById("signupPassword").value.trim();
+      const confirm = document.getElementById("signupConfirm").value.trim();
+
+      if (name.length < 3) {
+        document.getElementById("signupNameError").innerText = "Name must be at least 3 characters.";
+        valid = false;
+      } else {
+        document.getElementById("signupNameError").innerText = "";
+      }
+
+      if (!email.match(/^[^@]+@[^@]+\.[^@]+$/)) {
+        document.getElementById("signupEmailError").innerText = "Enter a valid email.";
+        valid = false;
+      } else {
+        document.getElementById("signupEmailError").innerText = "";
+      }
+
+      if (password.length < 8 || !/[A-Z]/.test(password) || !/[0-9]/.test(password)) {
+        document.getElementById("signupPasswordError").innerText = "Password must be 8+ chars, include a number & uppercase.";
+        valid = false;
+      } else {
+        document.getElementById("signupPasswordError").innerText = "";
+      }
+
+      if (password !== confirm) {
+        document.getElementById("signupConfirmError").innerText = "Passwords do not match.";
+        valid = false;
+      } else {
+        document.getElementById("signupConfirmError").innerText = "";
+      }
+
+      if (valid) {
+        const user = { name, email, password };
+        localStorage.setItem("designhub_user", JSON.stringify(user));
+
+        alert("Sign up successful!");
+        window.location.href = "login.html";
+}
+
+    });
+  </script>
+</body>
+</html>
